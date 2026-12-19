@@ -1,0 +1,31 @@
+name: UPC check for CSV files
+description: Finds wrong UPC, EAN and GTIN codes in CSV and TSV files - bad check digits, lost leading zeros, Excel scientific notation.
+author: ProofSKU
+branding:
+  icon: check-square
+  color: blue
+inputs:
+  files:
+    description: Glob patterns of files to check, one per line or comma separated.
+    required: false
+    default: |
+      **/*.csv
+      **/*.tsv
+  columns:
+    description: Header names of the code columns. Empty means every column whose header mentions UPC, EAN, GTIN or barcode.
+    required: false
+    default: ""
+  fail-on-warnings:
+    description: Also fail when a UPC only lost its leading zeros.
+    required: false
+    default: "false"
+outputs:
+  checked:
+    description: Number of codes checked.
+  errors:
+    description: Number of codes with errors.
+  warnings:
+    description: Number of codes that lost leading zeros.
+runs:
+  using: node24
+  main: dist/main.js
