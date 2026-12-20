@@ -4,10 +4,11 @@ A GitHub Action that finds broken UPC, EAN and GTIN codes in CSV and TSV files b
 
 It marks each bad code on its line in the pull request and lists them in the job summary:
 
-- wrong check digit, with the code it should be
+- wrong check digit (it does not suggest a corrected code: the mistake can be in any digit)
 - leading zeros lost in Excel (`36000291452` instead of `036000291452`), only when the check digit then fits
 - scientific notation (`3.60003E+10`): the digits are already gone
-- wrong length, letters in the code, codes made of one repeated digit
+- wrong length, letters in the code, codes made of one repeated digit, placeholders like `000000000017`
+- valid codes in a restricted range (prefix 02, 04 or 2) or a coupon range (prefix 05, 98 or 99), which Google Merchant Center does not accept, as warnings
 
 ## Usage
 
@@ -43,7 +44,7 @@ By default it checks every `*.csv` and `*.tsv` file and every column whose heade
 | --- | --- | --- |
 | `files` | `**/*.csv` and `**/*.tsv` | Glob patterns, one per line or comma separated |
 | `columns` | empty | Header names of the code columns. Empty means headers that mention UPC, EAN, GTIN or barcode |
-| `fail-on-warnings` | `false` | Also fail when a UPC only lost its leading zeros |
+| `fail-on-warnings` | `false` | Also fail on warnings: a UPC that only lost its leading zeros, or a valid code in a range Google Merchant Center does not accept |
 
 ## Outputs
 
@@ -51,14 +52,14 @@ By default it checks every `*.csv` and `*.tsv` file and every column whose heade
 | --- | --- |
 | `checked` | Codes checked |
 | `errors` | Codes with errors |
-| `warnings` | Codes that lost leading zeros |
+| `warnings` | Codes that lost leading zeros or are in a restricted or coupon range |
 
 The step fails when there is at least one error. Empty cells are skipped.
 
 ## Example
 
 ```
-products.csv:3  UPC Code  036000291453  error    Wrong check digit for a UPC-A. With the right check digit it would be 036000291452
+products.csv:3  UPC Code  036000291453  error    Wrong check digit for a UPC-A. The mistake can be in any digit, so take the code from the original source instead of changing the last digit
 products.csv:4  UPC Code  36000291452   warning  Leading zeros were lost. The full UPC is 036000291452
 products.csv:5  UPC Code  3.60003E+10   error    Scientific notation: Excel has already lost digits, take the code from the original source
 ```

@@ -3,7 +3,7 @@ import { detectDelimiter, parse } from './csv.js'
 
 const CODE_HEADER = /\b(upc|ean|gtin|barcode|upca|upc a|gtin14|ean13)\b/
 
-const ERRORS = new Set(['scientific', 'not-digits', 'bad-length', 'bad-check', 'repeated'])
+const ERRORS = new Set(['scientific', 'not-digits', 'bad-length', 'bad-check', 'repeated', 'placeholder'])
 
 const normalize = (header) => header.trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 
@@ -33,12 +33,12 @@ export function checkText(text, fileName, names = []) {
         continue
       }
       checked++
-      if (ERRORS.has(verdict.kind) || verdict.kind === 'restored') {
+      if (ERRORS.has(verdict.kind) || verdict.kind === 'restored' || verdict.range) {
         findings.push({
           line: row.line,
           column: header[index].trim(),
           value: value.trim(),
-          level: verdict.kind === 'restored' ? 'warning' : 'error',
+          level: ERRORS.has(verdict.kind) ? 'error' : 'warning',
           message: describe(verdict),
         })
       }

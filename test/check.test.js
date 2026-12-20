@@ -20,7 +20,21 @@ test('finds every kind of broken code with its line', () => {
       [7, 'error', '1111111111111'],
     ],
   )
-  assert.match(result.findings[0].message, /036000291452/)
+  assert.doesNotMatch(result.findings[0].message, /036000291452/)
+})
+
+test('placeholders are errors and restricted or coupon ranges are warnings', () => {
+  const result = checkText('UPC\n000000000017\n212345678909\n512345678900\n036000291452\n', 'codes.csv')
+
+  assert.deepEqual(
+    result.findings.map((finding) => [finding.line, finding.level]),
+    [
+      [2, 'error'],
+      [3, 'warning'],
+      [4, 'warning'],
+    ],
+  )
+  assert.match(result.findings[1].message, /restricted range/)
 })
 
 test('clean tab separated file has no findings', () => {
