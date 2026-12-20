@@ -6,7 +6,7 @@ It marks each bad code on its line in the pull request and lists them in the job
 
 - wrong check digit (it does not suggest a corrected code: the mistake can be in any digit)
 - leading zeros lost in Excel (`36000291452` instead of `036000291452`), only when the check digit then fits
-- scientific notation (`3.60003E+10`): the digits are already gone
+- scientific notation (`3.60003E+10`): the digits are already gone (a value that still shows every digit, like `3.6000291452E+10`, is read as the full code)
 - wrong length, letters in the code, codes made of one repeated digit, placeholders like `000000000017`
 - valid codes in a restricted range (prefix 02, 04 or 2) or a coupon range (prefix 05, 98 or 99), which Google Merchant Center does not accept, as warnings
 
