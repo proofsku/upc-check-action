@@ -1,5 +1,9 @@
 # UPC check for CSV files
 
+[![Test](https://github.com/proofsku/upc-check-action/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/proofsku/upc-check-action/actions/workflows/test.yml)
+[![Release](https://img.shields.io/github/v/release/proofsku/upc-check-action)](https://github.com/proofsku/upc-check-action/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-12203f)](https://github.com/proofsku/upc-check-action/blob/main/LICENSE)
+
 A GitHub Action that finds broken UPC, EAN and GTIN codes in CSV and TSV files before they reach a marketplace, a feed or a database.
 
 It marks each bad code on its line in the pull request and lists them in the job summary:
